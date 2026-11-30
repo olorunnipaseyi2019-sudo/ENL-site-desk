@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ENL SiteDesk</title>
+<meta name="theme-color" content="#14213D">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ENL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E6E9EB;--surface:#F7F8F8;--ink:#14213D;--mute:#5B6577;--line:#C9CED4;--acc:#F5C400;--bad:#B3261E;--ok:#2E7D4F;--warn:#B26A00;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1626;--surface:#172036;--ink:#E8ECF3;--mute:#9AA6BC;--line:#2B3753;--bad:#FF8A80;--ok:#6FCF97;--warn:#FFB74D;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1626;--surface:#172036;--ink:#E8ECF3;--mute:#9AA6BC;--line:#2B3753;--bad:#FF8A80;--ok:#6FCF97;--warn:#FFB74D;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 Barlow,system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;border-bottom:6px solid var(--acc);padding-bottom:14px}
+h1{font:700 34px/1 'Barlow Condensed',Impact,sans-serif;margin:0;letter-spacing:.5px}
+h2{font:700 22px/1.1 'Barlow Condensed',Impact,sans-serif;margin:26px 0 10px}
+.pname{font:600 15px Barlow,sans-serif;color:var(--mute);background:transparent;border:0;border-bottom:1px dashed var(--line);color:var(--ink);padding:2px 0;width:min(320px,100%)}
+nav{display:flex;gap:6px;overflow-x:auto;margin:16px 0;padding-bottom:4px}
+nav button{font:600 16px 'Barlow Condensed',sans-serif;white-space:nowrap;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 16px;border-radius:3px;cursor:pointer}
+nav button[aria-current="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.panel{background:var(--surface);border:1px solid var(--line);padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--acc);padding:12px 14px}
+.stat b{display:block;font:700 28px/1.1 'Barlow Condensed',sans-serif}
+.stat span{color:var(--mute);font-size:13px}
+.bar{height:10px;background:var(--line);margin:8px 0 2px}
+.bar i{display:block;height:100%;background:var(--ink)}
+.bar i.over{background:var(--bad)}
+.attn{list-style:none;margin:0;padding:0}
+.attn li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.attn button{font:600 13px Barlow;background:none;border:1px solid var(--line);color:var(--ink);padding:4px 10px;cursor:pointer;border-radius:3px}
+.tag{display:inline-block;padding:1px 8px;font-size:12px;font-weight:600;border:1px solid currentColor;border-radius:2px;margin-right:8px}
+.bad{color:var(--bad)}.ok{color:var(--ok)}.warn{color:var(--warn)}
+form.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:14px;align-items:end}
+label{font-size:12px;color:var(--mute);display:block}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:7px 8px;border-radius:3px}
+.primary{font:700 16px 'Barlow Condensed',sans-serif;background:var(--acc);color:#14213D;border:0;padding:9px 16px;cursor:pointer;border-radius:3px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th{font:600 13px Barlow;text-align:left;color:var(--mute);border-bottom:2px solid var(--ink);padding:6px 8px}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+td select{padding:4px}
+.x{background:none;border:0;color:var(--mute);font-size:18px;cursor:pointer}
+.empty{color:var(--mute);padding:18px 0}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tools button{font:600 14px Barlow;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 12px;cursor:pointer;border-radius:3px}
+.who{display:flex;gap:14px;align-items:center;margin-bottom:16px}.who b{font:700 22px 'Barlow Condensed',sans-serif}.mute{color:var(--mute)}.av{width:56px;height:56px;border-radius:50%;background:var(--acc);color:#14213D;font:700 22px 'Barlow Condensed',sans-serif;display:flex;align-items:center;justify-content:center;flex:none}.av.sm{width:24px;height:24px;font-size:12px}#chip{display:flex;align-items:center;gap:8px}
+@media print{nav,form.add,.tools,.x{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div style="display:flex;gap:12px;align-items:center"><img src="icons/icon-192.png" width="48" height="48" alt="ENL logo"><div><h1>ENL SiteDesk</h1><input id="pname" class="pname" aria-label="Project name" placeholder="Project name"></div></div>
+  <div class="tools"><button id="chip" data-tab="Profile" aria-label="Open profile and settings"></button><button id="print">Print report</button><button id="csv">Export tab as CSV</button><button id="reset">Reset sample data</button></div>
+</header>
+<nav id="nav" aria-label="Sections"></nav>
+<main id="main"></main>
+</div>
+<script>
+(function(){
+var KEY='enl-sitedesk-v1',TABS=['Overview','Tasks','Budget','Risks','Variations','Site diary'];
+function today(){return new Date().toISOString().slice(0,10)}
+function d(n){var x=new Date();x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)}
+function seed(){return{name:'Block of 6 flats, Phase 1',tasks:[
+{t:'Excavation and footing',owner:'Site engineer',due:d(-6),status:'Done'},
+{t:'Column and slab reinforcement',owner:'Foreman',due:d(-1),status:'In progress'},
+{t:'Order roofing sheets',owner:'Procurement',due:d(3),status:'Blocked'},
+{t:'Concrete cube tests, week 3',owner:'QA lead',due:d(5),status:'Not started'}],
+budget:[{item:'Foundation',budget:4500000,actual:4800000},{item:'Structure',budget:12000000,actual:6200000},{item:'Roofing',budget:5500000,actual:0}],
+risks:[{risk:'Cement price increase',l:4,i:4,mit:'Bulk buy and lock in supplier rate',status:'Open'},{risk:'Heavy rain delays pouring',l:3,i:3,mit:'Cover materials, adjust pour dates',status:'Open'}],
+vars:[{ref:'VO-01',desc:'Extra depth on footing, soft soil',amount:650000,status:'Pending'}],
+diary:[{date:today(),weather:'Sunny',crew:24,note:'Reinforcement on columns C1 to C6 completed. Steel delivery arrived late.'}]}}
+var D;try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!D||!D.tasks)D=seed();
+D.profile=D.profile||{name:'',title:'Project Manager',company:'ENL',email:'',phone:'',cur:'₦',theme:'system'};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+var tab='Overview';
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function money(n){return (D.profile&&D.profile.cur||'₦')+Number(n||0).toLocaleString()}
+var OPEN=['Open','Closed'],VST=['Pending','Approved','Rejected'];
+var SC={
+'Tasks':{key:'tasks',cols:[{k:'t',l:'Task'},{k:'owner',l:'Owner'},{k:'due',l:'Due',ty:'date'},{k:'status',l:'Status',ty:'sel',o:['Not started','In progress','Blocked','Done']}]},
+'Budget':{key:'budget',cols:[{k:'item',l:'Cost item'},{k:'budget',l:'Budget',ty:'number',m:1},{k:'actual',l:'Spent',ty:'number',m:1},{l:'Variance',calc:function(r){var v=r.budget-r.actual;return '<span class="'+(v<0?'bad':'ok')+'">'+(v<0?'−':'')+money(Math.abs(v))+(v<0?' over':' left')+'</span>'}}]},
+'Risks':{key:'risks',cols:[{k:'risk',l:'Risk'},{k:'l',l:'Likelihood (1–5)',ty:'number'},{k:'i',l:'Impact (1–5)',ty:'number'},{l:'Score',calc:function(r){var s=r.l*r.i;return '<b class="'+(s>=15?'bad':s>=8?'warn':'ok')+'">'+s+'</b>'}},{k:'mit',l:'Mitigation'},{k:'status',l:'Status',ty:'sel',o:OPEN}]},
+'Variations':{key:'vars',cols:[{k:'ref',l:'Ref'},{k:'desc',l:'Description'},{k:'amount',l:'Value',ty:'number',m:1},{k:'status',l:'Status',ty:'sel',o:VST}]},
+'Site diary':{key:'diary',cols:[{k:'date',l:'Date',ty:'date'},{k:'weather',l:'Weather',ty:'sel',o:['Sunny','Cloudy','Rain','Storm']},{k:'crew',l:'Workers on site',ty:'number'},{k:'note',l:'What happened today'}]}};
+function overview(){
+var T=D.tasks,done=T.filter(function(t){return t.status==='Done'}).length,pct=T.length?Math.round(done/T.length*100):0;
+var B=0,A=0;D.budget.forEach(function(b){B+=+b.budget;A+=+b.actual});
+var apv=0,pend=0;D.vars.forEach(function(v){if(v.status==='Approved')apv+=+v.amount;if(v.status==='Pending')pend+=+v.amount});
+var rev=B+apv,bp=rev?Math.min(100,Math.round(A/rev*100)):0,t0=today(),a=[];
+T.forEach(function(t){if(t.status==='Blocked')a.push(['bad','Blocked','Task "'+t.t+'" is blocked. Owner: '+t.owner,'Tasks']);else if(t.status!=='Done'&&t.due&&t.due<t0)a.push(['bad','Overdue','"'+t.t+'" was due '+t.due,'Tasks'])});
+D.budget.forEach(function(b){if(+b.actual>+b.budget)a.push(['warn','Over budget',b.item+' is '+money(b.actual-b.budget)+' over budget','Budget'])});
+D.risks.forEach(function(r){if(r.status==='Open'&&r.l*r.i>=15)a.push(['bad','High risk',r.risk+' (score '+r.l*r.i+')','Risks'])});
+D.vars.forEach(function(v){if(v.status==='Pending')a.push(['warn','Awaiting approval',v.ref+': '+v.desc+' ('+money(v.amount)+')','Variations'])});
+var h='<div class="grid"><div class="stat"><span>Tasks complete</span><b>'+pct+'%</b><div class="bar"><i style="width:'+pct+'%"></i></div><span>'+done+' of '+T.length+' tasks</span></div>'
++'<div class="stat"><span>Spent against revised budget</span><b>'+money(A)+'</b><div class="bar"><i class="'+(A>rev?'over':'')+'" style="width:'+bp+'%"></i></div><span>of '+money(rev)+' (includes approved variations)</span></div>'
++'<div class="stat"><span>Variations awaiting approval</span><b>'+money(pend)+'</b><span>Approved so far: '+money(apv)+'</span></div>'
++'<div class="stat"><span>Open high risks</span><b>'+D.risks.filter(function(r){return r.status==='Open'&&r.l*r.i>=15}).length+'</b><span>Score 15 or more</span></div></div>';
+h+='<h2>Needs your attention</h2><div class="panel"><ul class="attn">';
+if(!a.length)h+='<li class="empty">Nothing urgent. Tasks, budget, risks and variations are all on track.</li>';
+a.forEach(function(x){h+='<li><span><span class="tag '+x[0]+'">'+x[1]+'</span>'+esc(x[2])+'</span><button data-tab="'+x[3]+'">Open '+x[3].toLowerCase()+'</button></li>'});
+return h+'</ul></div>'}
+function section(name){
+var s=SC[name],rows=D[s.key],h='<h2>'+name+'</h2><div class="panel"><form class="add" id="f">';
+s.cols.forEach(function(c){if(!c.k)return;h+='<div><label>'+c.l+'</label>';
+if(c.ty==='sel')h+='<select name="'+c.k+'">'+c.o.map(function(o){return'<option>'+o+'</option>'}).join('')+'</select>';
+else h+='<input name="'+c.k+'" type="'+(c.ty||'text')+'"'+(c.ty==='number'?' min="0"':'')+(c.k==='date'?' value="'+today()+'"':'')+'>';
+h+='</div>'});
+h+='<button class="primary" type="submit">Add '+name.toLowerCase().replace(/s$/,'')+'</button></form>';
+if(!rows.length)return h+'<div class="empty">Nothing here yet. Fill in the form above and add the first entry.</div></div>';
+h+='<div class="scroll"><table><thead><tr>'+s.cols.map(function(c){return'<th>'+c.l+'</th>'}).join('')+'<th></th></tr></thead><tbody>';
+rows.forEach(function(r,i){h+='<tr>';s.cols.forEach(function(c){
+if(c.calc)h+='<td>'+c.calc(r)+'</td>';
+else if(c.ty==='sel')h+='<td><select data-i="'+i+'" data-k="'+c.k+'">'+c.o.map(function(o){return'<option'+(o===r[c.k]?' selected':'')+'>'+o+'</option>'}).join('')+'</select></td>';
+else h+='<td>'+(c.m?money(r[c.k]):esc(r[c.k]))+'</td>'});
+h+='<td><button class="x" data-del="'+i+'" aria-label="Delete row">×</button></td></tr>'});
+return h+'</tbody></table></div></div>'}
+function render(){
+document.getElementById('nav').innerHTML=TABS.map(function(t){return'<button data-tab="'+t+'" aria-current="'+(t===tab)+'">'+t+'</button>'}).join('');
+document.getElementById('main').innerHTML=tab==='Overview'?overview():tab==='Profile'?profile():section(tab);
+applyTheme();document.getElementById('chip').innerHTML='<span class="av sm">'+initials()+'</span>'+esc(D.profile.name||'Profile');
+document.getElementById('pname').value=D.name||''}
+document.addEventListener('click',function(e){
+var b=e.target.closest('[data-tab]');if(b){tab=b.getAttribute('data-tab');render();window.scrollTo(0,0);return}
+b=e.target.closest('[data-del]');if(b&&SC[tab]){D[SC[tab].key].splice(+b.getAttribute('data-del'),1);save();render()}});
+document.addEventListener('change',function(e){var t=e.target;if(t.dataset&&t.dataset.i!=null&&SC[tab]){D[SC[tab].key][+t.dataset.i][t.dataset.k]=t.value;save();render()}});
+document.addEventListener('submit',function(e){e.preventDefault();if(tab==='Profile'){saveProfile(e.target);return}var s=SC[tab],o={},f=e.target;
+s.cols.forEach(function(c){if(!c.k)return;var v=f.elements[c.k].value;o[c.k]=c.ty==='number'?(+v||0):v});
+var first=s.cols[0].k;if(!String(o[first]).trim())return;
+D[s.key].unshift(o);save();render()});
+document.getElementById('pname').addEventListener('input',function(e){D.name=e.target.value;save()});
+document.getElementById('print').onclick=function(){window.print()};
+document.getElementById('reset').onclick=function(){if(confirm('Replace all data with the sample project?')){var p0=D.profile;D=seed();D.profile=p0;save();render()}};
+document.getElementById('csv').onclick=function(){var s=SC[tab];if(!s){alert('Open Tasks, Budget, Risks, Variations or Site diary to export it.');return}
+var ks=s.cols.filter(function(c){return c.k}),lines=[ks.map(function(c){return c.l}).join(',')];
+D[s.key].forEach(function(r){lines.push(ks.map(function(c){return'"'+String(r[c.k]).replace(/"/g,'""')+'"'}).join(','))});
+var a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(lines.join('\n'));a.download=tab.toLowerCase().replace(' ','-')+'.csv';a.click()};
+render();
+function applyTheme(){var t=D.profile.theme,r=document.documentElement;if(t==='light'||t==='dark')r.setAttribute('data-theme',t);else r.removeAttribute('data-theme')}
+function initials(){var n=(D.profile.name||'').trim().split(/\s+/).filter(Boolean);return n.length?(n[0][0]+(n.length>1?n[n.length-1][0]:'')).toUpperCase():'PM'}
+function opts(list,cur){return list.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===cur?' selected':'')+'>'+o[1]+'</option>'}).join('')}
+function profile(){var p=D.profile;
+function fld(k,l,ty){return '<div><label for="p_'+k+'">'+l+'</label><input id="p_'+k+'" name="'+k+'" type="'+(ty||'text')+'" value="'+esc(p[k])+'"></div>'}
+var cur=['₦','$','£','€','GH₵','KSh','R'].map(function(c){return [c,c]});
+return '<h2>Profile and settings</h2><div class="panel"><div class="who"><div class="av">'+initials()+'</div><div><b>'+esc(p.name||'Your name')+'</b><br><span class="mute">'+esc(p.title||'')+(p.company?' at '+esc(p.company):'')+'</span></div></div>'
++'<form class="add" id="pf">'+fld('name','Full name')+fld('title','Job title')+fld('company','Company')+fld('email','Email','email')+fld('phone','Phone','tel')
++'<div><label for="p_cur">Currency symbol</label><select id="p_cur" name="cur">'+opts(cur,p.cur)+'</select></div>'
++'<div><label for="p_theme">Appearance</label><select id="p_theme" name="theme">'+opts([['system','Match my device'],['light','Light'],['dark','Dark']],p.theme)+'</select></div>'
++'<button class="primary" type="submit">Save profile</button></form></div>'
++'<h2>Your data</h2><div class="panel"><p class="mute">Everything is stored in this browser only. Download a backup before clearing your browser data or switching devices.</p><div class="tools"><button data-act="export">Download backup</button><button data-act="import">Restore from backup</button><button data-act="clear">Clear all project data</button></div><input type="file" id="imp" accept=".json,application/json" hidden></div>'}
+function saveProfile(f){['name','title','company','email','phone','cur','theme'].forEach(function(k){D.profile[k]=f.elements[k].value.trim()});save();render()}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b)return;var a=b.getAttribute('data-act');
+if(a==='export'){var l=document.createElement('a');l.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(D,null,1));l.download='enl-sitedesk-backup-'+today()+'.json';l.click()}
+if(a==='import')document.getElementById('imp').click();
+if(a==='clear'&&confirm('Delete all tasks, budget lines, risks, variations and diary entries? Your profile stays.')){var p=D.profile;D={name:'New project',tasks:[],budget:[],risks:[],vars:[],diary:[],profile:p};save();render()}});
+document.addEventListener('change',function(e){if(e.target.id!=='imp')return;var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var x=JSON.parse(r.result);if(!x.tasks||!x.budget)throw 0;x.profile=x.profile||D.profile;D=x;save();render()}catch(err){alert('That file is not a SiteDesk backup.')}};r.readAsText(f)});
+})();
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){navigator.serviceWorker.register('sw.js').catch(function(){})}</script>
+</body>
+</html>
